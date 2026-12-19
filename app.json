@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "diamedia-next-apk-v2",
-    "slug": "diamedia-next-apk-v2",
+    "name": "diamedia-react-apk-v2",
+    "slug": "diamedia-react-apk-v2",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "diamedianextapkv2",
+    "scheme": "diamediareactapkv2",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -32,7 +32,8 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
