@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * NativeWind v4 global stylesheet for DiaMedia (Android / React Native).
+ *
+ * Web CSS rules from diamedia-next-web-v2/src/app/globals.css that rely on
+ * browser-only features (radial/linear gradients, ::selection, scrollbars,
+ * font-variation-settings, CSS @keyframes, mask-image, perspective) are not
+ * supported by React Native's style engine.
+ *
+ * Their mobile equivalents live in:
+ * - constants/theme.ts     (colors, fonts, radii, spacing, shadows, gradients, timings)
+ * - app/_layout.tsx        (Newsreader & Libre Franklin loaded via expo-font)
+ * - react-native-reanimated (animations: slide, checkPop, float, lockShake, glint, glow)
+ */

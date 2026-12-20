@@ -1,8 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./src/app/**/*.{js,jsx,ts,tsx}",
-    "./src/components/**/*.{js,jsx,ts,tsx}",
+    "./app/**/*.{js,jsx,ts,tsx}",
+    "./components/**/*.{js,jsx,ts,tsx}",
+    "./lib/**/*.{js,jsx,ts,tsx}",
   ],
   presets: [require("nativewind/preset")],
   theme: {
@@ -75,7 +76,24 @@ module.exports = {
         "canvas-max-width": "1200px",
         gutter: "24px",
       },
-      // TODO: Wire up Newsreader and Libre Franklin via expo-font in Phase 2
+      // Font families registered via expo-font in src/app/_layout.tsx
+      // Note: React Native maps each font weight to its own family name.
+      fontFamily: {
+        headline: ["Newsreader_400Regular"],
+        "headline-italic": ["Newsreader_400Regular_Italic"],
+        "headline-medium": ["Newsreader_500Medium"],
+        "headline-semibold": ["Newsreader_600SemiBold"],
+        "headline-bold": ["Newsreader_700Bold"],
+        display: ["Newsreader_400Regular"],
+        "diary-script": ["Newsreader_400Regular"],
+        sans: ["LibreFranklin_400Regular"],
+        body: ["LibreFranklin_400Regular"],
+        "body-light": ["LibreFranklin_300Light"],
+        "body-medium": ["LibreFranklin_500Medium"],
+        "body-semibold": ["LibreFranklin_600SemiBold"],
+        "body-bold": ["LibreFranklin_700Bold"],
+        label: ["LibreFranklin_500Medium"],
+      },
     },
   },
   plugins: [],
