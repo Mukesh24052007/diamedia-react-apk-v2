@@ -115,8 +115,8 @@ export default function OpenDiaryScreen() {
 
     setIsLoading(true);
     const res = cleanId.includes("@")
-      ? await authClient.signInWithEmail(cleanId, password)
-      : await authClient.signInWithUsername(cleanId, password);
+      ? await authClient.signInWithEmail(cleanId, password, rememberMe)
+      : await authClient.signInWithUsername(cleanId, password, rememberMe);
     setIsLoading(false);
 
     if (!res.ok || !res.data?.user) {
@@ -133,7 +133,7 @@ export default function OpenDiaryScreen() {
   const handleGooglePress = () => {
     clearFeedback();
     setInfoMessage(
-      "Google sign-in on Android requires @better-auth/expo. Please use Email Code or Secret Key for now."
+      "Google sign-in requires the @better-auth/expo server plugin to be deployed on diamedia.in. Please use Email Code or Secret Key for now."
     );
   };
 

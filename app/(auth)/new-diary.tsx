@@ -88,24 +88,14 @@ export default function NewDiaryScreen() {
 
   useEffect(() => {
     const raw = username.trim().replace(/^@/, "");
-    if (!raw) {
-      setUsernameStatus("idle");
-      setUsernameMessage("");
-      return;
-    }
-    if (!isValidUsername(raw)) {
-      setUsernameStatus("invalid");
-      setUsernameMessage(
-        raw.length < 3
-          ? "Handle must be at least 3 characters."
-          : "Only letters, numbers, and underscores allowed."
-      );
+    if (!raw || !isValidUsername(raw)) {
       return;
     }
 
-    setUsernameStatus("checking");
+    let cancelled = false;
     const timer = setTimeout(async () => {
       const res = await authClient.checkUsername(raw);
+      if (cancelled) return;
       if (res.ok && res.data?.available) {
         setUsernameStatus("available");
         setUsernameMessage(`@${raw} is available for your chronicle!`);
@@ -118,7 +108,10 @@ export default function NewDiaryScreen() {
       }
     }, 400);
 
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [username]);
 
   const clearFeedback = () => {
@@ -242,7 +235,7 @@ export default function NewDiaryScreen() {
   const handleGooglePress = () => {
     clearFeedback();
     setInfoMessage(
-      "Google sign-up on Android requires @better-auth/expo. Please use email & verification code for now."
+      "Google sign-up requires the @better-auth/expo server plugin to be deployed on diamedia.in. Please use email & verification code for now."
     );
   };
 
@@ -429,7 +422,25 @@ export default function NewDiaryScreen() {
               </Text>
               <TextInput
                 value={username}
-                onChangeText={(text) => setUsername(text.replace(/^@/, ""))}
+                onChangeText={(text) => {
+                  const clean = text.replace(/^@/, "");
+                  setUsername(clean);
+                  const raw = clean.trim();
+                  if (!raw) {
+                    setUsernameStatus("idle");
+                    setUsernameMessage("");
+                  } else if (!isValidUsername(raw)) {
+                    setUsernameStatus("invalid");
+                    setUsernameMessage(
+                      raw.length < 3
+                        ? "Handle must be at least 3 characters."
+                        : "Only letters, numbers, and underscores allowed."
+                    );
+                  } else {
+                    setUsernameStatus("checking");
+                    setUsernameMessage("");
+                  }
+                }}
                 placeholder="yourhandle"
                 placeholderTextColor="#9A948D"
                 autoCapitalize="none"
