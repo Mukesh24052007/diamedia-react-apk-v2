@@ -2,6 +2,7 @@ import "@/global.css";
 import { useEffect } from "react";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
 import { Newsreader_400Regular } from "@expo-google-fonts/newsreader/400Regular";
 import { Newsreader_400Regular_Italic } from "@expo-google-fonts/newsreader/400Regular_Italic";
@@ -18,6 +19,10 @@ import { AppProvider, useApp } from "@/lib/app-context";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
+export const unstable_settings = {
+  initialRouteName: "onboarding",
+};
+
 function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   const { isLoaded, isSignedIn } = useApp();
 
@@ -32,22 +37,27 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   }
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors["paper-bg"] },
-      }}
-    >
-      <Stack.Protected guard={Boolean(isSignedIn)}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="readdiary/[username]" />
-        <Stack.Screen name="shareddiary/[id]" />
-      </Stack.Protected>
-      <Stack.Protected guard={!isSignedIn}>
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="onboarding" />
-      </Stack.Protected>
-    </Stack>
+    <>
+      <StatusBar style="dark" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors["paper-bg"] },
+        }}
+      >
+        <Stack.Screen name="index" />
+        <Stack.Protected guard={Boolean(isSignedIn)}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="readdiary/[username]" />
+          <Stack.Screen name="shareddiary/[id]" />
+        </Stack.Protected>
+        <Stack.Protected guard={!isSignedIn}>
+          {/* First-time Get Started screen shown first */}
+          <Stack.Screen name="onboarding" />
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+      </Stack>
+    </>
   );
 }
 
